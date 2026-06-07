@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolÃ­tica de Privacidad â€” Bastion</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 24px 80px;
+      color: #1a1a1a;
+      line-height: 1.7;
+    }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    h2 { font-size: 18px; margin-top: 36px; border-bottom: 1px solid #e0e0e0; padding-bottom: 6px; }
+    p, li { font-size: 15px; color: #333; }
+    ul { padding-left: 20px; }
+    .updated { color: #888; font-size: 13px; margin-bottom: 32px; }
+    a { color: #C62828; }
+  </style>
+</head>
+<body>
+
+  <h1>PolÃ­tica de Privacidad</h1>
+  <p class="updated">Ãšltima actualizaciÃ³n: 7 de junio de 2026</p>
+
+  <p>
+    Bastion ("la app", "nosotros") es una aplicaciÃ³n de autocontrol y bloqueo de contenido
+    diseÃ±ada para ayudar a los usuarios a gestionar su uso de internet y aplicaciones.
+    Esta polÃ­tica describe quÃ© informaciÃ³n manejamos y cÃ³mo la usamos.
+  </p>
+
+  <h2>1. Datos que procesamos localmente (en tu dispositivo)</h2>
+  <p>La mayor parte del funcionamiento de Bastion ocurre exclusivamente en tu dispositivo:</p>
+  <ul>
+    <li><strong>Listas de bloqueo:</strong> dominios y palabras clave bloqueados se almacenan y procesan en local. No se envÃ­an a ningÃºn servidor.</li>
+    <li><strong>CategorÃ­as activas y configuraciÃ³n:</strong> guardadas en las preferencias compartidas del dispositivo (SharedPreferences). No salen del telÃ©fono.</li>
+    <li><strong>ContraseÃ±a de desbloqueo:</strong> cifrada localmente mediante Android Keystore. Nunca se transmite.</li>
+    <li><strong>Historial de intentos de bypass:</strong> registrado en Firestore solo si el usuario ha configurado un guardiÃ¡n (ver secciÃ³n 3).</li>
+  </ul>
+
+  <h2>2. Servicio de Accesibilidad</h2>
+  <p>
+    Bastion utiliza el Servicio de Accesibilidad de Android para detectar y bloquear
+    dominios web y aplicaciones no deseadas. Este servicio:
+  </p>
+  <ul>
+    <li>Inspecciona el contenido en pantalla Ãºnicamente para identificar URLs y nombres de paquetes.</li>
+    <li><strong>No registra ni transmite</strong> el texto que escribes, las pÃ¡ginas que visitas ni ninguna otra informaciÃ³n personal.</li>
+    <li>Solo actÃºa cuando detecta un dominio o app presente en tu lista de bloqueo.</li>
+  </ul>
+
+  <h2>3. FunciÃ³n GuardiÃ¡n (accountability partner)</h2>
+  <p>
+    Si decides vincular un guardiÃ¡n, usamos <strong>Firebase Firestore</strong> (Google) para:
+  </p>
+  <ul>
+    <li>Almacenar la direcciÃ³n de correo electrÃ³nico de tu guardiÃ¡n.</li>
+    <li>Registrar los intentos de desactivar la protecciÃ³n (motivo y marca de tiempo).</li>
+    <li>Notificar al guardiÃ¡n vÃ­a Firebase Cloud Messaging cuando se detecta un intento de bypass.</li>
+  </ul>
+  <p>
+    Esta funciÃ³n es <strong>totalmente opcional</strong>. Si no configuras ningÃºn guardiÃ¡n,
+    ningÃºn dato se envÃ­a a Firebase Firestore.
+  </p>
+
+  <h2>4. AutenticaciÃ³n</h2>
+  <p>
+    Para la funciÃ³n GuardiÃ¡n, Bastion utiliza <strong>Firebase Authentication</strong> (Google)
+    para identificar tu cuenta. Esto puede incluir tu direcciÃ³n de correo electrÃ³nico y un
+    identificador de usuario anÃ³nimo generado por Firebase.
+  </p>
+
+  <h2>5. Datos que NO recopilamos</h2>
+  <ul>
+    <li>No recopilamos historial de navegaciÃ³n.</li>
+    <li>No registramos pulsaciones de teclado ni texto introducido.</li>
+    <li>No vendemos datos a terceros.</li>
+    <li>No mostramos publicidad.</li>
+    <li>No realizamos anÃ¡lisis de comportamiento ni telemetrÃ­a.</li>
+  </ul>
+
+  <h2>6. Servicios de terceros</h2>
+  <p>Bastion utiliza los siguientes servicios externos, sujetos a sus propias polÃ­ticas de privacidad:</p>
+  <ul>
+    <li><a href="https://firebase.google.com/support/privacy" target="_blank">Firebase (Google)</a> â€” autenticaciÃ³n, base de datos y notificaciones push (solo si usas la funciÃ³n GuardiÃ¡n).</li>
+  </ul>
+
+  <h2>7. Permisos utilizados</h2>
+  <ul>
+    <li><strong>Servicio de Accesibilidad:</strong> para detectar y bloquear contenido.</li>
+    <li><strong>Notificaciones:</strong> para alertar al guardiÃ¡n y mantener el watchdog activo.</li>
+    <li><strong>Administrador del dispositivo:</strong> para impedir la desinstalaciÃ³n no autorizada.</li>
+    <li><strong>Internet:</strong> para actualizar listas de bloqueo y la funciÃ³n GuardiÃ¡n.</li>
+    <li><strong>Arranque con el dispositivo:</strong> para reanudar la protecciÃ³n tras un reinicio.</li>
+  </ul>
+
+  <h2>8. RetenciÃ³n y eliminaciÃ³n de datos</h2>
+  <p>
+    Los datos locales se eliminan al desinstalar la app.
+    Los datos en Firestore (si usaste la funciÃ³n GuardiÃ¡n) se pueden eliminar enviando
+    una solicitud al correo de contacto indicado abajo. Eliminamos los datos en un plazo de 30 dÃ­as.
+  </p>
+
+  <h2>9. Menores de edad</h2>
+  <p>
+    Bastion no estÃ¡ dirigido a menores de 13 aÃ±os. No recopilamos conscientemente datos de menores.
+  </p>
+
+  <h2>10. Cambios en esta polÃ­tica</h2>
+  <p>
+    Cualquier cambio relevante se comunicarÃ¡ actualizando la fecha en la parte superior de esta pÃ¡gina.
+    El uso continuado de la app tras la publicaciÃ³n de cambios implica la aceptaciÃ³n de la nueva polÃ­tica.
+  </p>
+
+  <h2>11. Contacto</h2>
+  <p>
+    Para cualquier consulta sobre privacidad:<br />
+    <a href="mailto:rycard.ue@gmail.com">rycard.ue@gmail.com</a>
+  </p>
+
+</body>
+</html>
