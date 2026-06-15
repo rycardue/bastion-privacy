@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Bastion</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 24px 80px;
+      color: #1a1a1a;
+      line-height: 1.7;
+    }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    h2 { font-size: 18px; margin-top: 36px; border-bottom: 1px solid #e0e0e0; padding-bottom: 6px; }
+    p, li { font-size: 15px; color: #333; }
+    ul { padding-left: 20px; }
+    .updated { color: #888; font-size: 13px; margin-bottom: 32px; }
+    a { color: #C62828; }
+  </style>
+</head>
+<body>
+
+  <h1>Política de Privacidad</h1>
+  <p class="updated">Última actualización: 15 de junio de 2026</p>
+
+  <p>
+    Bastion ("la app", "nosotros") es una aplicación de autocontrol y bloqueo de contenido
+    diseñada para ayudar a los usuarios a gestionar su uso de internet y aplicaciones.
+    Esta política describe qué información manejamos y cómo la usamos.
+  </p>
+
+  <h2>1. Datos que procesamos localmente (en tu dispositivo)</h2>
+  <p>La mayor parte del funcionamiento de Bastion ocurre exclusivamente en tu dispositivo:</p>
+  <ul>
+    <li><strong>Listas de bloqueo:</strong> dominios y palabras clave bloqueados se almacenan y procesan en local. No se envían a ningún servidor.</li>
+    <li><strong>Categorías activas y configuración:</strong> guardadas en las preferencias compartidas del dispositivo (SharedPreferences). No salen del teléfono.</li>
+    <li><strong>Contraseña de desbloqueo:</strong> cifrada localmente mediante Android Keystore. Nunca se transmite.</li>
+    <li><strong>Historial de intentos de bypass:</strong> registrado en Firestore solo si el usuario ha configurado un guardián (ver sección 3).</li>
+  </ul>
+
+  <h2>2. Servicio de Accesibilidad</h2>
+  <p>
+    Bastion utiliza el Servicio de Accesibilidad de Android para detectar y bloquear
+    dominios web y aplicaciones no deseadas. Este servicio:
+  </p>
+  <ul>
+    <li>Inspecciona el contenido en pantalla únicamente para identificar URLs y nombres de paquetes.</li>
+    <li><strong>No registra ni transmite</strong> el texto que escribes, las páginas que visitas ni ninguna otra información personal.</li>
+    <li>Solo actúa cuando detecta un dominio o app presente en tu lista de bloqueo.</li>
+  </ul>
+
+  <h2>3. Función Guardián (accountability partner) y Firebase Firestore</h2>
+  <p>
+    Al iniciar sesión con Google, Bastion crea automáticamente un documento en
+    <strong>Firebase Firestore</strong> (Google) que contiene tu dirección de correo
+    electrónico y un token de notificaciones (FCM token). Esto es necesario para que
+    otros usuarios puedan invitarte como guardián buscándote por email.
+  </p>
+  <p>
+    Si además decides vincular un guardián, Firestore también almacena:
+  </p>
+  <ul>
+    <li>La dirección de correo electrónico de tu guardián.</li>
+    <li>Los intentos de desactivar la protección (motivo y marca de tiempo).</li>
+    <li>Las solicitudes de notificación push al guardián vía Firebase Cloud Messaging.</li>
+  </ul>
+  <p>
+    La función Guardián es <strong>opcional</strong>. El almacenamiento básico de email
+    y FCM token en Firestore ocurre para todos los usuarios autenticados.
+  </p>
+
+  <h2>4. Autenticación</h2>
+  <p>
+    Para usar Bastion es necesario iniciar sesión con una cuenta de Google mediante
+    <strong>Firebase Authentication</strong> (Google). El inicio de sesión recoge tu
+    dirección de correo electrónico, nombre de perfil y un identificador único generado
+    por Firebase (UID). Estos datos se almacenan en Firebase Authentication y, como se
+    describe en la sección 3, también en Firebase Firestore.
+  </p>
+
+  <h2>5. Datos que NO recopilamos</h2>
+  <ul>
+    <li>No recopilamos historial de navegación.</li>
+    <li>No registramos pulsaciones de teclado ni texto introducido.</li>
+    <li>No vendemos datos a terceros.</li>
+    <li>No mostramos publicidad.</li>
+    <li>No realizamos análisis de comportamiento ni telemetría.</li>
+  </ul>
+
+  <h2>6. Servicios de terceros</h2>
+  <p>Bastion utiliza los siguientes servicios externos, sujetos a sus propias políticas de privacidad:</p>
+  <ul>
+    <li><a href="https://firebase.google.com/support/privacy" target="_blank">Firebase (Google)</a> — autenticación (obligatoria para todos los usuarios), base de datos Firestore y notificaciones push.</li>
+  </ul>
+
+  <h2>7. Permisos utilizados</h2>
+  <ul>
+    <li><strong>Servicio de Accesibilidad:</strong> para detectar y bloquear contenido.</li>
+    <li><strong>Consulta de aplicaciones instaladas (QUERY_ALL_PACKAGES):</strong> para mostrar y gestionar la lista de aplicaciones que el usuario desea bloquear.</li>
+    <li><strong>Notificaciones:</strong> para alertar al guardián y mantener el watchdog activo.</li>
+    <li><strong>Administrador del dispositivo:</strong> para impedir la desinstalación no autorizada.</li>
+    <li><strong>Internet:</strong> para actualizar listas de bloqueo desde fuentes públicas y para la función Guardián.</li>
+    <li><strong>Arranque con el dispositivo:</strong> para reanudar la protección tras un reinicio.</li>
+  </ul>
+
+  <h2>8. Retención y eliminación de datos</h2>
+  <p>
+    Los datos locales se eliminan al desinstalar la app.
+    Los datos en Firestore (email y FCM token almacenados al hacer login, más los datos
+    de la función Guardián si la utilizaste) se pueden eliminar enviando una solicitud
+    al correo de contacto indicado abajo. Eliminamos los datos en un plazo de 30 días.
+  </p>
+
+  <h2>9. Menores de edad</h2>
+  <p>
+    Bastion no está dirigido a menores de 13 años. No recopilamos conscientemente datos de menores.
+  </p>
+
+  <h2>10. Cambios en esta política</h2>
+  <p>
+    Cualquier cambio relevante se comunicará actualizando la fecha en la parte superior de esta página.
+    El uso continuado de la app tras la publicación de cambios implica la aceptación de la nueva política.
+  </p>
+
+  <h2>11. Contacto</h2>
+  <p>
+    Para cualquier consulta sobre privacidad:<br />
+    <a href="mailto:rycard.ue@gmail.com">rycard.ue@gmail.com</a>
+  </p>
+
+</body>
+</html>
